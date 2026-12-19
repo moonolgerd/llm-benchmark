@@ -6,3 +6,4 @@ results/
 .claude/scheduled_tasks.lock
 
 .venv/
+artifacts/

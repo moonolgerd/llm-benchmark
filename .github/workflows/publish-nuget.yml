@@ -1,0 +1,26 @@
+name: Publish NuGet
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+          dotnet-quality: preview
+      - name: Pack
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="-p:Version=${GITHUB_REF_NAME#v}"; fi
+          dotnet pack Core/LlmBenchmark.Core.csproj -c Release -o artifacts $V
+      - name: Push to GitHub Packages
+        run: dotnet nuget push "artifacts/*.nupkg" --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" --api-key "${{ secrets.GITHUB_TOKEN }}" --skip-duplicate
