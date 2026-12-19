@@ -6,7 +6,21 @@
     <Nullable>enable</Nullable>
     <RootNamespace>LlmBenchmark</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
+
+    <PackageId>LlmBenchmark.Core</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>moonolgerd</Authors>
+    <Description>Core library of LlmBenchmark: agent/workflow runners, metrics and OpenTelemetry tracing for benchmarking local LLMs.</Description>
+    <PackageTags>llm;benchmark;agents;opentelemetry</PackageTags>
+    <RepositoryUrl>https://github.com/moonolgerd/llm-benchmark</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/moonolgerd/llm-benchmark</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <!-- Agent Framework packages needed by AgentFrameworkRunner (shared by CLI and
        Dashboard). The DevUI/Hosting trio stays in the root csproj with its only
